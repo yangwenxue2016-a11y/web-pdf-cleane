@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nebula Web2PDF - 纯前端网页转 PDF 工具，自动提取正文、净化杂质、高清导出。" />
+  <title>Nebula Web2PDF | 纯前端网页转 PDF 工具</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grid-overlay"></div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">PURE FRONTEND · GITHUB PAGES READY</span>
+        <h1>Nebula Web2PDF</h1>
+        <p class="hero-desc">
+          输入网页 URL，一键抽取正文、净化冗余、自动排版并导出高清 PDF。全程本地浏览器执行，无后端、无数据库、无服务器依赖。
+        </p>
+        <div class="hero-badges">
+          <span>正文抽取</span>
+          <span>安全净化</span>
+          <span>高清导出</span>
+          <span>本地预览</span>
+        </div>
+      </div>
+      <div class="hero-panel glass-card">
+        <div class="hero-panel-head">
+          <span class="status-dot"></span>
+          <span>Browser-native pipeline</span>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <strong>0</strong>
+            <span>后端依赖</span>
+          </div>
+          <div>
+            <strong>1</strong>
+            <span>URL 即可转换</span>
+          </div>
+          <div>
+            <strong>PDF</strong>
+            <span>预览 + 下载</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="control-panel glass-card">
+        <div class="section-head">
+          <div>
+            <h2>开始转换</h2>
+            <p>仅需两步：输入 URL → 点击转换</p>
+          </div>
+          <button id="useDemoBtn" class="ghost-btn" type="button">填入示例</button>
+        </div>
+
+        <label class="input-label" for="urlInput">网页 URL</label>
+        <div class="url-row">
+          <input
+            id="urlInput"
+            type="url"
+            inputmode="url"
+            placeholder="https://example.com/article"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="convertBtn" class="primary-btn" type="button">转换为 PDF</button>
+        </div>
+
+        <div class="tips-row">
+          <span>支持手动输入或粘贴 URL</span>
+          <span>自动剔除广告 / 导航 / 评论等冗余内容</span>
+        </div>
+
+        <div class="progress-card" id="progressCard" hidden>
+          <div class="progress-top">
+            <span id="progressLabel">准备中…</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="progress-steps" id="progressSteps"></div>
+        </div>
+
+        <div class="notice-list" id="noticeList"></div>
+      </section>
+
+      <section class="preview-panel glass-card">
+        <div class="section-head section-head-tight">
+          <div>
+            <h2>正文预览</h2>
+            <p>自动净化后的阅读版内容</p>
+          </div>
+          <div class="toolbar">
+            <button id="downloadBtn" class="toolbar-btn" type="button" disabled>下载 PDF</button>
+            <button id="previewPdfBtn" class="toolbar-btn" type="button" disabled>预览 PDF</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+        <div id="articlePreview" class="article-preview empty-state">
+          <div class="empty-icon"></div>
+          <h3>等待转换</h3>
+          <p>在上方输入网页 URL，系统会自动提取正文并生成 PDF。</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="pdf-panel glass-card">
+      <div class="section-head section-head-tight">
+        <div>
+          <h2>PDF 预览窗口</h2>
+          <p>生成后可直接在浏览器中查看</p>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdfFrame" title="PDF 预览"></iframe>
+        <div class="pdf-placeholder" id="pdfPlaceholder">
+          <div class="empty-icon"></div>
+          <p>尚未生成 PDF</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>纯前端运行 · 本地处理内容 · 适配 GitHub Pages</span>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+  <template id="noticeTemplate">
+    <div class="notice-item">
+      <strong></strong>
+      <p></p>
+    </div>
+  </template>
+
+  <script src="assets/vendor/Readability.js"></script>
+  <script src="assets/vendor/purify.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/extractor.js"></script>
+  <script src="assets/js/renderer.js"></script>
+  <script src="assets/js/pdf.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
